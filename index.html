@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إمبريال أوتو | Imperial Auto - معرض السيارات الفاخرة</title>
+    <!-- خط عربي فخم وعصري (Cairo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <!-- أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* المتغيرات والألوان الفخمة */
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: #141414;
+            --bg-card-hover: #1c1c1c;
+            --gold: #d4af37;
+            --gold-light: #f3d474;
+            --text-white: #ffffff;
+            --text-gray: #a0a0a0;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            overflow-x: hidden;
+        }
+
+        /* شريط التصفح (Navbar) */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition);
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--text-white);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover {
+            color: var(--gold);
+        }
+
+        .btn-gold {
+            background: linear-gradient(45deg, var(--gold), #b59226);
+            color: #000;
+            padding: 10px 24px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-white);
+            padding: 10px 24px;
+            border: 1px solid var(--gold);
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .btn-outline:hover {
+            background: var(--gold);
+            color: #000;
+        }
+
+        /* الواجهة الرئيسية (Hero Section) */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(to left, rgba(10,10,10,0.9), rgba(10,10,10,0.3)), 
+                        url('https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            padding: 0 8%;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-tag {
+            color: var(--gold);
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+
+        .hero p {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            margin-bottom: 35px;
+            line-height: 1.8;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* شريط شعارات الماركات */
+        .brands-strip {
+            background: #0f0f0f;
+            padding: 35px 8%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            border-top: 1px solid #222;
+            border-bottom: 1px solid #222;
+        }
+
+        .brand-item {
+            color: #666;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: var(--transition);
+            cursor: default;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-item:hover {
+            color: var(--gold);
+            transform: scale(1.05);
+        }
+
+        /* الأقسام العامة */
+        section {
+            padding: 90px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title span {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-top: 5px;
+        }
+
+        /* فلاتر السيارات */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--bg-card);
+            color: var(--text-white);
+            border: 1px solid #333;
+            padding: 8px 22px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--gold);
+            color: #000;
+            border-color: var(--gold);
+        }
+
+        /* شبكة السيارات */
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .car-card {
+            background: var(--bg-card);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #222;
+            transition: var(--transition);
+        }
+
+        .car-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+            background: var(--bg-card-hover);
+        }
+
+        .car-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .car-card:hover .car-img {
+            transform: scale(1.03);
+        }
+
+        .car-info {
+            padding: 25px;
+        }
+
+        .car-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .car-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .car-price {
+            color: var(--gold);
+            font-weight: 900;
+            font-size: 1.2rem;
+            text-align: left;
+        }
+
+        .car-specs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding: 15px 0;
+            border-top: 1px solid #2a2a2a;
+            border-bottom: 1px solid #2a2a2a;
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            text-align: center;
+        }
+
+        .car-specs i {
+            color: var(--gold);
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+
+        .car-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .car-actions button, .car-actions a {
+            flex: 1;
+            text-align: center;
+            font-size: 0.9rem;
+            padding: 10px;
+        }
+
+        /* قسم لماذا تختارنا */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .feature-box {
+            background: var(--bg-card);
+            padding: 35px 25px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #222;
+            transition: var(--transition);
+        }
+
+        .feature-box:hover {
+            border-color: var(--gold);
+        }
+
+        .feature-box i {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .feature-box h3 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .feature-box p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* قسم التواصل */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+            background: var(--bg-card);
+            padding: 50px;
+            border-radius: 12px;
+            border: 1px solid #222;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .info-item i {
+            width: 45px;
+            height: 45px;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .contact-form input, .contact-form textarea, .contact-form select {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            background: #0a0a0a;
+            border: 1px solid #333;
+            color: var(--text-white);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            border-color: var(--gold);
+        }
+
+        /* نافذة حجز موعد (Modal) */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            padding: 35px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid var(--gold);
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-gray);
+        }
+
+        .close-modal:hover {
+            color: var(--gold);
+        }
+
+        /* الفوتر */
+        footer {
+            background: #050505;
+            padding: 30px 8%;
+            text-align: center;
+            border-top: 1px solid #222;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* التجاوب مع الهاتف */
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .hero h1 { font-size: 2.3rem; }
+            .contact-container { grid-template-columns: 1fr; padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header>
+        <a href="#" class="logo">IMPERIAL<span>AUTO</span></a>
+        <nav>
+            <ul>
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#showroom">السيارات المتوفرة</a></li>
+                <li><a href="#features">خدماتنا</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+            </ul>
+        </nav>
+        <a href="#contact" class="btn-gold">احجز موعداً</a>
+    </header>
+
+    <!-- الواجهة الرئيسية -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="hero-tag">فخامة تليق بمقامك</span>
+            <h1>وجهتك الأولى لأفخم السيارات في الجزائر</h1>
+            <p>نقدم لك نخبة من السيارات الألمانية والفاخرة المختارة بعناية، بوثائق جاهزة وضمان شامل. لا نبيع مجرد سيارات، بل نقدم تجربة قيادة استثنائية.</p>
+            <div class="hero-btns">
+                <a href="#showroom" class="btn-gold">تصفح المعرض</a>
+                <a href="#contact" class="btn-outline">تواصل معنا مباشرة</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- شريط شعارات الماركات -->
+    <div class="brands-strip">
+        <div class="brand-item"><i class="fa-solid fa-star"></i> Mercedes-Benz</div>
+        <div class="brand-item"><i class="fa-solid fa-shield-halved"></i> Porsche</div>
+        <div class="brand-item"><i class="fa-solid fa-compass"></i> BMW</div>
+        <div class="brand-item"><i class="fa-solid fa-circle-nodes"></i> Audi</div>
+        <div class="brand-item"><i class="fa-solid fa-crown"></i> Range Rover</div>
+    </div>
+
+    <!-- قسم السيارات -->
+    <section id="showroom">
+        <div class="section-title">
+            <span>المعرض الحصري</span>
+            <h2>السيارات المتوفرة حالياً</h2>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterCars('all', this)">الكل</button>
+            <button class="filter-btn" onclick="filterCars('mercedes', this)">Mercedes-Benz</button>
+            <button class="filter-btn" onclick="filterCars('porsche', this)">Porsche</button>
+            <button class="filter-btn" onclick="filterCars('bmw', this)">BMW</button>
+            <button class="filter-btn" onclick="filterCars('audi', this)">Audi</button>
+        </div>
+
+        <div class="cars-grid" id="carsGrid">
+            <!-- يتم توليد السيارات هنا عبر JavaScript لسرعة التحميل وسهولة التعديل -->
+        </div>
+    </section>
+
+    <!-- قسم المميزات -->
+    <section id="features" style="background: #0d0d0d;">
+        <div class="section-title">
+            <span>معايير التميز</span>
+            <h2>لماذا يختارنا النخبة؟</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-box">
+                <i class="fa-solid fa-file-shield"></i>
+                <h3>وثائق جاهزة 100%</h3>
+                <p>جميع سياراتنا مجمركة وببطاقة رمادية صافية وجاهزة لنقل الملكية فوراً بدون أي تعقيدات.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fa-solid fa-magnifying-glass-chart"></i>
+                <h3>فحص تقني شامل</h3>
+                <p>كل سيارة تخضع لفحص دقيق للمحرك، الهيكل، والصبغ الأصلي قبل دخولها إلى قاعة العرض.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fa-solid fa-handshake"></i>
+                <h3>شفافية ومصداقية</h3>
+                <p>تعامل احترافي وواضح، مع إمكانية جلب سيارتك الخاصة بالطلب (Sur Commande) من أوروبا.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fa-solid fa-crown"></i>
+                <h3>خدمة VIP</h3>
+                <p>استقبال خاص، استشارة مجانية، وحجز مواعيد فردية لمعاينة السيارات بكل راحة وخصوصية.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التواصل -->
+    <section id="contact">
+        <div class="section-title">
+            <span>ابق على تواصل</span>
+            <h2>زُر معرضنا أو راسلنا</h2>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>نحن في خدمتك دائماً</h3>
+                <p style="color: var(--text-gray); margin-bottom: 30px;">للاستفسار عن الأسعار، توفر السيارات، أو طلب سيارة خاصة، لا تتردد في التواصل معنا مباشرة.</p>
+                
+                <div class="info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <h4>العنوان</h4>
+                        <p style="color: var(--text-gray);">حيدرة، الجزائر العاصمة (الواجهة الرئيسية)</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <h4>الهاتف المباشر</h4>
+                        <p style="color: var(--text-gray);" dir="ltr">+213 550 00 00 00</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-clock"></i>
+                    <div>
+                        <h4>أوقات العمل</h4>
+                        <p style="color: var(--text-gray);">السبت - الخميس: 09:00 إلى 19:00</p>
+                    </div>
+                </div>
+            </div>
+
+            <form class="contact-form" onsubmit="sendGeneralInquiry(event)">
+                <input type="text" id="contactName" placeholder="الاسم الكامل" required>
+                <input type="tel" id="contactPhone" placeholder="رقم الهاتف" required>
+                <textarea id="contactMsg" rows="4" placeholder="اكتب استفسارك أو السيارة التي تبحث عنها..." required></textarea>
+                <button type="submit" class="btn-gold" style="width: 100%; font-size: 1rem;">
+                    <i class="fa-brands fa-whatsapp"></i> إرسال عبر واتساب
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- نافذة حجز موعد (Modal) -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h3 style="margin-bottom: 5px; color: var(--gold);">حجز موعد معاينة</h3>
+            <p id="modalCarName" style="margin-bottom: 20px; font-weight: 700;"></p>
+            <form class="contact-form" onsubmit="sendCarBooking(event)">
+                <input type="text" id="bookName" placeholder="الاسم واللقب" required>
+                <input type="tel" id="bookPhone" placeholder="رقم الهاتف" required>
+                <select id="bookDay" required>
+                    <option value="اليوم">أفضل المعاينة: اليوم</option>
+                    <option value="غداً">أفضل المعاينة: غداً</option>
+                    <option value="هذا الأسبوع">أفضل المعاينة: هذا الأسبوع</option>
+                </select>
+                <button type="submit" class="btn-gold" style="width: 100%;">تأكيد الحجز عبر واتساب</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- الفوتر -->
+    <footer>
+        <p>© 2026 <strong style="color: var(--gold);">IMPERIAL AUTO</strong> - جميع الحقوق محفوظة. تصميم فاخر لسيارات النخبة.</p>
+    </footer>
+
+    <script>
+        // رقم الواتساب الخاص بالمعرض (غيّرو برقمك الحقيقي بلا + ولا أصفار في البداية بعد 213)
+        const WHATSAPP_NUMBER = "213550000000";
+
+        // بيانات السيارات (سهل تعدلها أو تزيد عليها)
+        const carsData = [
+            {
+                id: 1,
+                brand: "mercedes",
+                name: "Mercedes-Benz G63 AMG",
+                price: "3.85 مليار دج",
+                year: "2024",
+                km: "4,500 كم",
+                fuel: "Essence",
+                img: "https://images.unsplash.com/photo-1520031441872-265e4ff70366?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 2,
+                brand: "porsche",
+                name: "Porsche 911 GT3 RS",
+                price: "4.60 مليار دج",
+                year: "2024",
+                km: "1,200 كم",
+                fuel: "Essence",
+                img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 3,
+                brand: "bmw",
+                name: "BMW M4 Competition",
+                price: "2.15 مليار دج",
+                year: "2023",
+                km: "18,000 كم",
+                fuel: "Essence",
+                img: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 4,
+                brand: "audi",
+                name: "Audi RS6 Avant",
+                price: "2.40 مليار دج",
+                year: "2023",
+                km: "22,000 كم",
+                fuel: "Essence",
+                img: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 5,
+                brand: "mercedes",
+                name: "Mercedes-Benz S580",
+                price: "2.95 مليار دج",
+                year: "2024",
+                km: "6,000 كم",
+                fuel: "Hybride",
+                img: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 6,
+                brand: "porsche",
+                name: "Porsche Cayenne Turbo",
+                price: "2.70 مليار دج",
+                year: "2023",
+                km: "15,000 كم",
+                fuel: "Essence",
+                img: "https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=800&q=80"
+            }
+        ];
+
+        const carsGrid = document.getElementById('carsGrid');
+        let selectedCar = "";
+
+        // دالة عرض السيارات
+        function displayCars(filter = 'all') {
+            carsGrid.innerHTML = '';
+            const filtered = filter === 'all' ? carsData : carsData.filter(c => c.brand === filter);
+            
+            filtered.forEach(car => {
+                carsGrid.innerHTML += `
+                    <div class="car-card">
+                        <img src="${car.img}" alt="${car.name}" class="car-img" loading="lazy">
+                        <div class="car-info">
+                            <div class="car-header">
+                                <div class="car-name">${car.name}</div>
+                                <div class="car-price">${car.price}</div>
+                            </div>
+                            <div class="car-specs">
+                                <div><i class="fa-solid fa-calendar"></i>${car.year}</div>
+                                <div><i class="fa-solid fa-gauge-high"></i>${car.km}</div>
+                                <div><i class="fa-solid fa-gas-pump"></i>${car.fuel}</div>
+                            </div>
+                            <div class="car-actions">
+                                <button class="btn-gold" onclick="openModal('${car.name}')">احجز موعد</button>
+                                <a href="https://wa.me/${WHATSAPP_NUMBER}?text=سلام، مهتم بسيارة ${encodeURIComponent(car.name)}" target="_blank" class="btn-outline">
+                                    <i class="fa-brands fa-whatsapp"></i> واتساب
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // الفلتر
+        function filterCars(brand, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            displayCars(brand);
+        }
+
+        // نافذة الحجز
+        function openModal(carName) {
+            selectedCar = carName;
+            document.getElementById('modalCarName').innerText = "السيارة: " + carName;
+            document.getElementById('bookingModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('bookingModal').style.display = 'none';
+        }
+
+        // إرسال حجز سيارة للواتساب
+        function sendCarBooking(e) {
+            e.preventDefault();
+            const name = document.getElementById('bookName').value;
+            const phone = document.getElementById('bookPhone').value;
+            const day = document.getElementById('bookDay').value;
+            const msg = `سلام إمبريال أوتو، أريد حجز موعد لمعاينة السيارة: *${selectedCar}*%0Aالاسم: ${name}%0Aالهاتف: ${phone}%0Aالوقت المفضل: ${day}`;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+            closeModal();
+        }
+
+        // إرسال استفسار عام للواتساب
+        function sendGeneralInquiry(e) {
+            e.preventDefault();
+            const name = document.getElementById('contactName').value;
+            const phone = document.getElementById('contactPhone').value;
+            const text = document.getElementById('contactMsg').value;
+            const msg = `سلام إمبريال أوتو، عندي استفسار:%0Aالاسم: ${name}%0Aالهاتف: ${phone}%0Aالرسالة: ${text}`;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+        }
+
+        // إغلاق النافذة عند الضغط خارجها
+        window.onclick = function(e) {
+            if (e.target == document.getElementById('bookingModal')) {
+                closeModal();
+            }
+        }
+
+        // تشغيل الدالة عند فتح الصفحة
+        displayCars();
+    </script>
+</body>
+</html>
